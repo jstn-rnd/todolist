@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block title %} Create Task {% endblock %}
+
+{% block content%} 
+  <h1>Add task</h1>
+
+  <div class="container rounded-4 shadow-lg p-3">
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-flex flex-row justify-content-center gap-2">
+        <button type="submit" class="btn btn-success pd-3">
+          Save
+        </button>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+  </div>
+
+  
+
+{% endblock %}

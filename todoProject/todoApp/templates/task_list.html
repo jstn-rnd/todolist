@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block title %} Task List {% endblock %}
+
+
+{% block content %} 
+  <h1>Task List <a href="{% url 'task_form' %}" style="text-decoration: none;">+</a></h1> 
+
+  <div class="container rounded-4 shadow-lg p-4">
+    <table class="table table-stripped text-center">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Priotity</th>
+          <th>Deadline</th>
+          <th>Progress</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+          <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+            <td>
+              {% if task.priority == 1 %} Low  
+              {% elif task.priority == 2 %} Medium  
+              {% else %} High
+              {% endif %}  
+            </td>
+            <td>{{ task.deadline }}</td>
+            <td>
+              {% if task.progress %} Completed  
+              {% else %} Ongoing
+              {% endif %}  
+            </td>
+            <td>
+              <a href="{% url 'task_complete' task.task_id %}" class="btn btn-success">
+                {% if task.progress %} Uncomplete
+                {% else %} Complete
+                {% endif %}
+              </a>
+              <a href="{% url 'task_update' task.task_id %}" class="btn btn-warning">
+                Update
+              </a>
+              <a href="{% url 'task_delete' task.task_id %}" class="btn btn-danger">
+                Delete
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% endblock %}
